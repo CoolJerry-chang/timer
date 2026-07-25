@@ -10,25 +10,88 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #f5f1ea;
-    --gold: #e8a838;
-    --gold-hover: #d4962e;
-    --brown-dark: #3a2a1a;
-    --brown-mid: #4a3f35;
-    --brown-light: #6b5d50;
-    --card-bg: #ffffff;
-    --card-shadow: 0 2px 16px rgba(58, 42, 26, 0.08);
+    --bg: #f4f0e8;
+    --surface: #fffdf9;
+    --surface-muted: #ebe5da;
+    --accent: #dc8b23;
+    --accent-hover: #c47718;
+    --text: #2e261f;
+    --text-mid: #51463b;
+    --text-muted: #74685b;
+    --border: #d8cfc1;
+    --accent-soft: #fff5e6;
+    --card-bg: #fffdf9;
+    --card-shadow: 0 18px 60px rgba(67, 49, 31, 0.1);
     --danger: #c0392b;
     --danger-glow: rgba(192, 57, 43, 0.3);
-    --warning: #e8a838;
-    --warning-glow: rgba(232, 168, 56, 0.3);
+    --warning: #dc8b23;
+    --warning-glow: rgba(220, 139, 35, 0.3);
+    --radius: 18px;
+  }
+
+  :root[data-theme="midnight"] {
+    --bg: #111a17;
+    --surface: #17231f;
+    --surface-muted: #21302b;
+    --accent: #9dcc5a;
+    --accent-hover: #b0dd71;
+    --text: #f1f5ed;
+    --text-mid: #d1ddca;
+    --text-muted: #91a18f;
+    --border: #38483f;
+    --accent-soft: #253821;
+    --card-bg: #17231f;
+    --card-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+    --danger: #ff786c;
+    --danger-glow: rgba(255, 120, 108, 0.28);
+    --warning: #f0bc59;
+    --warning-glow: rgba(240, 188, 89, 0.25);
+  }
+
+  :root[data-theme="ocean"] {
+    --bg: #eaf3f7;
+    --surface: #f9fcfd;
+    --surface-muted: #dbeaf0;
+    --accent: #147b92;
+    --accent-hover: #0e6578;
+    --text: #12323d;
+    --text-mid: #28505d;
+    --text-muted: #587581;
+    --border: #bfd5dd;
+    --accent-soft: #dceff4;
+    --card-bg: #f9fcfd;
+    --card-shadow: 0 18px 60px rgba(18, 68, 82, 0.13);
+    --danger: #c84151;
+    --danger-glow: rgba(200, 65, 81, 0.24);
+    --warning: #c27a18;
+    --warning-glow: rgba(194, 122, 24, 0.24);
+  }
+
+  :root[data-theme="mono"] {
+    --bg: #eeeeec;
+    --surface: #fafaf8;
+    --surface-muted: #e2e2df;
+    --accent: #20201f;
+    --accent-hover: #40403d;
+    --text: #171716;
+    --text-mid: #3f3f3c;
+    --text-muted: #6b6b66;
+    --border: #c6c6c0;
+    --accent-soft: #e5e5e1;
+    --card-bg: #fafaf8;
+    --card-shadow: 0 18px 60px rgba(20, 20, 18, 0.1);
+    --danger: #b82f3f;
+    --danger-glow: rgba(184, 47, 63, 0.22);
+    --warning: #8a6416;
+    --warning-glow: rgba(138, 100, 22, 0.2);
+    --radius: 2px;
   }
 
   body {
     font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     background: var(--bg);
-    color: var(--brown-dark);
-    min-height: 100vh;
+    color: var(--text);
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -41,12 +104,12 @@
     font-family: 'Rubik', sans-serif;
     font-size: clamp(0.9rem, 3vmin, 1.5rem);
     font-weight: 700;
-    color: var(--brown-mid);
+    color: var(--text-mid);
     margin-bottom: clamp(0.5rem, 2vmin, 2rem);
-    letter-spacing: 0.05em;
+    letter-spacing: -0.02em;
   }
 
-  h1 span { color: var(--gold); }
+  h1 span { color: var(--accent); }
 
   .container {
     width: 100%;
@@ -55,7 +118,8 @@
 
   .timer-card {
     background: var(--card-bg);
-    border-radius: clamp(10px, 2.5vmin, 20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     box-shadow: var(--card-shadow);
     padding: clamp(1rem, 4vmin, 3rem) clamp(0.75rem, 3vmin, 2.5rem);
     text-align: center;
@@ -67,7 +131,7 @@
 
   .time-label {
     font-size: clamp(0.6rem, 1.8vmin, 0.875rem);
-    color: var(--brown-light);
+    color: var(--text-muted);
     margin-bottom: clamp(0.5rem, 2.5vmin, 2rem);
     letter-spacing: 0.1em;
   }
@@ -80,10 +144,10 @@
   }
 
   .progress-ring { transform: rotate(-90deg); }
-  .progress-ring-bg { fill: none; stroke: #ece7df; stroke-width: 6; }
+  .progress-ring-bg { fill: none; stroke: var(--surface-muted); stroke-width: 6; }
   .progress-ring-fill {
     fill: none;
-    stroke: var(--gold);
+    stroke: var(--accent);
     stroke-width: 6;
     stroke-linecap: round;
     transition: stroke-dashoffset 1s linear, stroke 0.5s ease;
@@ -99,7 +163,7 @@
     font-family: 'Rubik', sans-serif;
     font-size: clamp(1.5rem, 9vmin, 4.5rem);
     font-weight: 700;
-    color: var(--brown-dark);
+    color: var(--text);
     transition: color 0.5s ease;
   }
   .progress-time.warning { color: var(--warning); }
@@ -120,24 +184,24 @@
     font-family: 'Rubik', sans-serif;
     font-size: clamp(0.9rem, 2.5vmin, 1.25rem);
     font-weight: 500;
-    color: var(--brown-dark);
-    background: var(--bg);
-    border: 2px solid #e0d8cc;
-    border-radius: clamp(6px, 1.5vmin, 12px);
+    color: var(--text);
+    background: var(--surface-muted);
+    border: 2px solid var(--border);
+    border-radius: calc(var(--radius) * 0.6);
     padding: clamp(0.3rem, 1vmin, 0.6rem);
     outline: none;
     transition: border-color 0.2s;
   }
-  .time-input:focus { border-color: var(--gold); }
+  .time-input:focus { border-color: var(--accent); }
 
   .input-sep {
     font-family: 'Rubik', sans-serif;
     font-size: clamp(0.9rem, 2.5vmin, 1.25rem);
-    color: var(--brown-light);
+    color: var(--text-muted);
     font-weight: 500;
   }
 
-  .input-label { font-size: clamp(0.55rem, 1.5vmin, 0.75rem); color: var(--brown-light); text-align: center; }
+  .input-label { font-size: clamp(0.55rem, 1.5vmin, 0.75rem); color: var(--text-muted); text-align: center; }
   .input-col { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
 
   .presets {
@@ -152,15 +216,15 @@
     font-family: 'Noto Sans TC', sans-serif;
     font-size: clamp(0.6rem, 1.6vmin, 0.8rem);
     font-weight: 500;
-    color: var(--brown-mid);
-    background: var(--bg);
-    border: 1.5px solid #ddd5c8;
+    color: var(--text-mid);
+    background: var(--surface-muted);
+    border: 1.5px solid var(--border);
     border-radius: 9999px;
     padding: clamp(0.2rem, 0.6vmin, 0.4rem) clamp(0.5rem, 1.5vmin, 1rem);
     cursor: pointer;
     transition: all 0.2s;
   }
-  .preset-btn:hover { border-color: var(--gold); color: var(--gold); background: #fdf8f0; }
+  .preset-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
   .controls { display: flex; gap: clamp(0.4rem, 1vmin, 0.75rem); justify-content: center; flex-wrap: wrap; }
 
@@ -176,24 +240,25 @@
     letter-spacing: 0.05em;
   }
 
-  .btn-primary { background: var(--gold); color: var(--brown-dark); }
-  .btn-primary:hover { background: var(--gold-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232, 168, 56, 0.3); }
-  .btn-secondary { background: transparent; color: var(--brown-mid); border: 2px solid #ddd5c8; }
-  .btn-secondary:hover { border-color: var(--brown-mid); background: rgba(58, 42, 26, 0.04); }
+  .btn-primary { background: var(--accent); color: var(--surface); }
+  :root[data-theme="sunset"] .btn-primary { color: #2e261f; }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px var(--warning-glow); }
+  .btn-secondary { background: transparent; color: var(--text-mid); border: 2px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--text-mid); background: var(--surface-muted); }
   .btn-danger { background: transparent; color: var(--danger); border: 2px solid var(--danger); }
-  .btn-danger:hover { background: var(--danger); color: white; }
+  .btn-danger:hover { background: var(--danger); color: var(--surface); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
 
   .hidden { display: none !important; }
 
   .fullscreen-hint {
     font-size: clamp(0.55rem, 1.5vmin, 0.75rem);
-    color: var(--brown-light);
+    color: var(--text-muted);
     margin-top: clamp(0.5rem, 1.5vmin, 1.5rem);
     text-align: center;
   }
   .fullscreen-hint kbd {
-    background: #e8e2d8;
+    background: var(--surface-muted);
     padding: 0.15rem 0.4rem;
     border-radius: 4px;
     font-family: 'Rubik', sans-serif;
@@ -235,22 +300,22 @@
     gap: 0.4rem;
     font-family: 'Noto Sans TC', sans-serif;
     font-size: clamp(0.55rem, 1.5vmin, 0.75rem);
-    color: var(--brown-light);
+    color: var(--text-muted);
     background: none;
-    border: 1.5px solid #ddd5c8;
+    border: 1.5px solid var(--border);
     border-radius: 9999px;
     padding: clamp(0.2rem, 0.6vmin, 0.35rem) clamp(0.5rem, 1.5vmin, 0.9rem);
     cursor: pointer;
     transition: all 0.2s;
     margin-top: clamp(0.4rem, 1.2vmin, 0.75rem);
   }
-  .pip-open-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .pip-open-btn:hover { border-color: var(--accent); color: var(--accent); }
   .pip-open-btn svg { width: clamp(10px, 2vmin, 14px); height: clamp(10px, 2vmin, 14px); }
 
   .pip-active-hint {
     display: none;
     font-size: clamp(0.6rem, 1.6vmin, 0.8rem);
-    color: var(--gold);
+    color: var(--accent);
     margin-top: clamp(0.4rem, 1.2vmin, 1rem);
     text-align: center;
     font-weight: 500;
@@ -263,16 +328,107 @@
     .pip-open-btn { display: none; }
     .pip-active-hint { display: none; }
   }
+
+  .personalize {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    margin-bottom: clamp(0.85rem, 2.5vmin, 1.5rem);
+    text-align: left;
+  }
+
+  .field { display: grid; gap: 0.35rem; }
+  .field-label {
+    color: var(--text-muted);
+    font-size: clamp(0.58rem, 1.5vmin, 0.75rem);
+    font-weight: 500;
+  }
+
+  .name-input {
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+    background: var(--surface-muted);
+    border: 2px solid var(--border);
+    border-radius: calc(var(--radius) * 0.6);
+    padding: 0.62rem 0.75rem;
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(0.78rem, 2vmin, 1rem);
+    font-weight: 600;
+    outline: none;
+    text-transform: uppercase;
+  }
+  .name-input:focus { border-color: var(--accent); }
+
+  .theme-options { display: flex; gap: 0.4rem; }
+  .theme-btn {
+    width: 2.35rem;
+    height: 2.35rem;
+    border: 2px solid var(--border);
+    border-radius: calc(var(--radius) * 0.6);
+    background: var(--surface-muted);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .theme-btn:hover { transform: translateY(-1px); border-color: var(--text-muted); }
+  .theme-btn[aria-pressed="true"] { border-color: var(--accent); }
+  .theme-swatch {
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--swatch);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  }
+
+  @media (max-width: 420px) {
+    .personalize { grid-template-columns: 1fr; }
+    .theme-options { justify-content: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
 
 <div class="container">
-  <h1>CCOO <span>演講計時器</span></h1>
+  <h1><strong id="brandName">CCOO</strong> <span>演講計時器</span></h1>
 
   <div class="timer-card" id="timerCard">
     <!-- Setup View -->
     <div id="setupView">
+      <div class="personalize">
+        <label class="field" for="nameInput">
+          <span class="field-label">計時器英文名稱</span>
+          <input class="name-input" id="nameInput" type="text" value="CCOO" maxlength="18"
+            pattern="[A-Za-z0-9 ]+" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="field">
+          <span class="field-label">選擇風格</span>
+          <div class="theme-options" role="group" aria-label="計時器風格">
+            <button class="theme-btn" type="button" data-theme-choice="sunset" aria-label="Sunset" aria-pressed="true" title="Sunset">
+              <span class="theme-swatch" style="--swatch:#dc8b23"></span>
+            </button>
+            <button class="theme-btn" type="button" data-theme-choice="midnight" aria-label="Midnight" aria-pressed="false" title="Midnight">
+              <span class="theme-swatch" style="--swatch:#9dcc5a"></span>
+            </button>
+            <button class="theme-btn" type="button" data-theme-choice="ocean" aria-label="Ocean" aria-pressed="false" title="Ocean">
+              <span class="theme-swatch" style="--swatch:#147b92"></span>
+            </button>
+            <button class="theme-btn" type="button" data-theme-choice="mono" aria-label="Mono" aria-pressed="false" title="Mono">
+              <span class="theme-swatch" style="--swatch:#20201f"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="input-group">
         <div class="input-col">
           <input type="number" class="time-input" id="inputMin" value="5" min="0" max="99">
@@ -322,7 +478,7 @@
   </div>
 
   <div class="fullscreen-hint">
-    按 <kbd>F</kbd> 全螢幕模式 &middot; 按 <kbd>Space</kbd> 暫停/繼續 &middot; 按 <kbd>R</kbd> 重設
+    按 <kbd>F</kbd> 全螢幕模式 / 按 <kbd>Space</kbd> 暫停或繼續 / 按 <kbd>R</kbd> 重設
   </div>
 
   <button class="pip-open-btn" id="pipBtn" onclick="openPiP()">
@@ -345,6 +501,42 @@
 
   const circumference = 2 * Math.PI * 90;
   const $ = id => document.getElementById(id);
+  const availableThemes = ['sunset', 'midnight', 'ocean', 'mono'];
+
+  function getTimerName() {
+    return ($('brandName').textContent || 'CCOO').trim();
+  }
+
+  function setTimerName(value, save = true) {
+    const cleaned = value.replace(/[^A-Za-z0-9 ]/g, '').replace(/\s+/g, ' ').slice(0, 18);
+    const name = cleaned.trim() || 'CCOO';
+    $('nameInput').value = cleaned;
+    $('brandName').textContent = name.toUpperCase();
+    document.title = name.toUpperCase() + ' 演講倒數計時器';
+
+    if (save) localStorage.setItem('timer-name', cleaned);
+    if (pipWindow && !pipWindow.closed) {
+      const pipBrand = pipWindow.document.getElementById('pip-brand');
+      if (pipBrand) pipBrand.textContent = name.toUpperCase();
+    }
+  }
+
+  function setTheme(theme, save = true) {
+    const selected = availableThemes.includes(theme) ? theme : 'sunset';
+    document.documentElement.dataset.theme = selected;
+    document.querySelectorAll('[data-theme-choice]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === selected));
+    });
+
+    if (save) localStorage.setItem('timer-theme', selected);
+    updatePiPTheme();
+  }
+
+  function updatePiPTheme() {
+    if (!pipWindow || pipWindow.closed) return;
+    const style = pipWindow.document.getElementById('pip-theme-style');
+    if (style) style.textContent = getPiPStyles();
+  }
 
   function setPreset(min) {
     $('inputMin').value = min;
@@ -371,7 +563,7 @@
     const displaySec = isOvertime ? -overtimeSeconds : remainingSeconds;
     const timeStr = formatTime(displaySec);
     $('progressTime').textContent = timeStr;
-    document.title = timeStr + ' — CCOO 計時器';
+    document.title = timeStr + ' - ' + getTimerName() + ' 計時器';
 
     const stateClass = isOvertime ? 'danger' : getStateClass(remainingSeconds, totalSeconds);
     const progressTime = $('progressTime');
@@ -479,7 +671,7 @@
     $('setupView').classList.remove('hidden');
     $('runningView').classList.add('hidden');
     $('timerCard').className = 'timer-card';
-    document.title = 'CCOO 演講倒數計時器';
+    document.title = getTimerName() + ' 演講倒數計時器';
 
     if (pipWindow && !pipWindow.closed) {
       updatePiPDisplay('0:00', '');
@@ -488,11 +680,14 @@
 
   // --- Document Picture-in-Picture ---
   function getPiPStyles() {
+    const rootStyle = getComputedStyle(document.documentElement);
+    const color = name => rootStyle.getPropertyValue(name).trim();
     return `
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
         font-family: 'Noto Sans TC', 'Rubik', sans-serif;
-        background: #f5f1ea;
+        background: ${color('--bg')};
+        color: ${color('--text')};
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -502,6 +697,18 @@
         user-select: none;
         overflow: hidden;
       }
+      .pip-brand {
+        max-width: 90vw;
+        margin-bottom: clamp(2px, 1.5vmin, 8px);
+        color: ${color('--accent')};
+        font-family: 'Rubik', sans-serif;
+        font-size: clamp(0.45rem, 4vmin, 0.85rem);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
       .pip-ring-wrap {
         position: relative;
         width: clamp(60px, 55vmin, 280px);
@@ -509,40 +716,40 @@
         margin-bottom: clamp(2px, 2vmin, 10px);
       }
       .pip-ring { transform: rotate(-90deg); }
-      .pip-ring-bg { fill: none; stroke: #ece7df; stroke-width: 8; }
+      .pip-ring-bg { fill: none; stroke: ${color('--surface-muted')}; stroke-width: 8; }
       .pip-ring-fill {
-        fill: none; stroke: #e8a838; stroke-width: 8; stroke-linecap: round;
+        fill: none; stroke: ${color('--accent')}; stroke-width: 8; stroke-linecap: round;
         transition: stroke-dashoffset 1s linear, stroke 0.4s ease;
       }
-      .pip-ring-fill.warning { stroke: #e8a838; }
-      .pip-ring-fill.danger { stroke: #c0392b; }
+      .pip-ring-fill.warning { stroke: ${color('--warning')}; }
+      .pip-ring-fill.danger { stroke: ${color('--danger')}; }
       .pip-time {
         position: absolute; top: 50%; left: 50%;
         transform: translate(-50%, -50%);
         font-family: 'Rubik', sans-serif;
         font-size: clamp(0.8rem, 16vmin, 4rem);
-        font-weight: 700; color: #3a2a1a;
+        font-weight: 700; color: ${color('--text')};
         transition: color 0.4s ease;
       }
-      .pip-time.warning { color: #e8a838; }
-      .pip-time.danger { color: #c0392b; }
+      .pip-time.warning { color: ${color('--warning')}; }
+      .pip-time.danger { color: ${color('--danger')}; }
       .pip-label {
         font-size: clamp(0.4rem, 3vmin, 0.8rem);
-        color: #6b5d50;
+        color: ${color('--text-muted')};
         margin-bottom: clamp(2px, 2vmin, 10px);
         letter-spacing: 0.08em;
       }
-      .pip-label.danger { color: #c0392b; }
+      .pip-label.danger { color: ${color('--danger')}; }
       .pip-controls { display: flex; gap: clamp(3px, 1.5vmin, 8px); }
       .pip-btn {
         font-size: clamp(0.55rem, 4vmin, 1rem);
         width: clamp(22px, 10vmin, 42px);
         height: clamp(22px, 10vmin, 42px);
-        border-radius: 50%; border: 1.5px solid #ddd5c8; background: #fff;
-        color: #4a3f35; cursor: pointer; transition: all 0.15s;
+        border-radius: 50%; border: 1.5px solid ${color('--border')}; background: ${color('--surface')};
+        color: ${color('--text-mid')}; cursor: pointer; transition: all 0.15s;
         display: flex; align-items: center; justify-content: center;
       }
-      .pip-btn:hover { border-color: #e8a838; color: #e8a838; }
+      .pip-btn:hover { border-color: ${color('--accent')}; color: ${color('--accent')}; }
       @keyframes pulse {
         0%, 100% { transform: translate(-50%, -50%) scale(1); }
         50% { transform: translate(-50%, -50%) scale(1.08); }
@@ -554,6 +761,7 @@
   function getPiPHTML() {
     const circ = (2 * Math.PI * 50).toFixed(2);
     return `
+      <div class="pip-brand" id="pip-brand">${getTimerName()}</div>
       <div class="pip-ring-wrap">
         <svg class="pip-ring" width="100%" height="100%" viewBox="0 0 120 120">
           <circle class="pip-ring-bg" cx="60" cy="60" r="50"/>
@@ -614,6 +822,7 @@
         });
 
         const style = pipWindow.document.createElement('style');
+        style.id = 'pip-theme-style';
         style.textContent = getPiPStyles();
         pipWindow.document.head.appendChild(style);
 
@@ -695,6 +904,15 @@
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement) document.body.classList.remove('fullscreen-mode');
   });
+
+  $('nameInput').addEventListener('input', event => setTimerName(event.target.value));
+  $('nameInput').addEventListener('blur', event => setTimerName(event.target.value));
+  document.querySelectorAll('[data-theme-choice]').forEach(button => {
+    button.addEventListener('click', () => setTheme(button.dataset.themeChoice));
+  });
+
+  setTheme(localStorage.getItem('timer-theme') || 'sunset', false);
+  setTimerName(localStorage.getItem('timer-name') || 'CCOO', false);
 </script>
 </body>
 </html>
